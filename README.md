@@ -191,25 +191,3 @@ TransitOps/
 
 ---
 
-## 🎨 Design System
-
-TransitOps uses a **Microsoft Fluent Design**-inspired theme:
-
-| Token | Light Mode | Dark Mode |
-| :--- | :--- | :--- |
-| Canvas background | `#f3f3f3` | `#202020` |
-| Card / Panel | `#ffffff` | `#292929` |
-| Border | `#e0e0e0` | `#333333` |
-| Brand accent (Blue) | `#0f6cbd` | `#2881e0` |
-| Success (Green) | `#107c41` | `#107c41` |
-| Warning (Orange) | `#d83b01` | `#d83b01` |
-| Danger (Red) | `#a80000` | `#a80000` |
-| Typography | `Segoe UI`, system-ui | same |
-
-Dark mode is toggled via the sun/moon icon in the top navigation and persisted in `localStorage`.
-
----
-
-## 📄 License
-
-This project was built for a hackathon. Open-source under the [MIT License](LICENSE).
