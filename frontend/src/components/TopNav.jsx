@@ -57,7 +57,7 @@ const TopNav = ({ setMobileOpen }) => {
   const criticalCount = alerts.filter(a => a.severity === 'Critical' || a.severity === 'Urgent').length;
 
   return (
-    <header className="sticky top-0 z-30 flex h-12 w-full items-center justify-between border-b border-[#e0e0e0] bg-white dark:border-[#333333] dark:bg-[#252526] px-6 transition-all duration-200">
+    <header className="sticky top-0 z-30 flex h-12 w-full items-center justify-between border-b border-zinc-200/80 bg-white/80 dark:border-zinc-800/60 dark:bg-[#121214]/80 backdrop-blur-md px-6 transition-all duration-250">
       {/* Page Title & Hamburger */}
       <div className="flex items-center gap-4">
          <button
@@ -78,7 +78,7 @@ const TopNav = ({ setMobileOpen }) => {
           <input
             type="text"
             placeholder="Search roster or registration..."
-            className="w-full rounded border border-[#d1d1d1] bg-[#f9f9f9] py-1 pl-8 pr-3 text-[11px] text-zinc-800 placeholder-zinc-450 outline-none transition focus:border-[#0f6cbd] focus:bg-white dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-200 dark:focus:border-[#2881e0] dark:focus:bg-[#252526]"
+            className="w-full rounded-lg border border-zinc-200 bg-zinc-100/50 py-1.5 pl-8 pr-3 text-[11px] text-zinc-800 placeholder-zinc-400 outline-none transition duration-200 focus:border-[#0f6cbd] focus:bg-white dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:text-zinc-200 dark:focus:border-[#2881e0] dark:focus:bg-zinc-950/40"
           />
         </div>
       </div>
@@ -112,9 +112,9 @@ const TopNav = ({ setMobileOpen }) => {
 
           {/* Notifications Dropdown */}
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 rounded-sm border border-[#e0e0e0] bg-white shadow-lg dark:border-[#333333] dark:bg-[#292929] transition-all">
-              <div className="flex items-center justify-between border-b border-[#e0e0e0]/60 p-2.5 dark:border-[#333333]/60">
-                <h3 className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">Compliance & Alerts</h3>
+            <div className="absolute right-0 mt-2 w-80 rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-800/80 dark:bg-zinc-900/90 dark:backdrop-blur-md transition-all overflow-hidden">
+              <div className="flex items-center justify-between border-b border-zinc-100 p-2.5 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/50">
+                <h3 className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">Compliance & Alerts</h3>
                 <button 
                   onClick={() => setShowNotifications(false)}
                   className="text-zinc-450 hover:text-zinc-600 dark:hover:text-white"
@@ -133,9 +133,9 @@ const TopNav = ({ setMobileOpen }) => {
                   alerts.slice(0, 5).map((alert) => (
                     <div 
                       key={alert._id}
-                      className="mb-1 flex gap-2 rounded-sm p-2 hover:bg-[#f3f3f3] dark:hover:bg-[#333333]"
+                      className="mb-1 flex gap-2 rounded-lg p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
                     >
-                      <AlertTriangle className={`h-4 w-4 shrink-0 ${
+                      <AlertTriangle className={`h-4 w-4 shrink-0 mt-0.5 ${
                         alert.severity === 'Critical' ? 'text-red-500' : 'text-amber-500'
                       }`} />
                       <div className="flex-1 min-w-0">

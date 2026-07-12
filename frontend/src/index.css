@@ -1,20 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .font-sketch {
+    font-family: 'Architects Daughter', cursive, sans-serif !important;
+  }
+  
+  .font-sketch input,
+  .font-sketch select,
+  .font-sketch button,
+  .font-sketch select option,
+  .font-sketch label,
+  .font-sketch span,
+  .font-sketch p,
+  .font-sketch h1,
+  .font-sketch h2,
+  .font-sketch h3,
+  .font-sketch li {
+    font-family: 'Architects Daughter', cursive, sans-serif !important;
+  }
+}
+
 @layer base {
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    @apply bg-[#f3f3f3] text-zinc-900 transition-colors duration-200 antialiased;
+    @apply bg-[#f8f9fa] text-zinc-900 transition-colors duration-200 antialiased;
   }
   
   body.dark {
-    @apply bg-[#202020] text-zinc-50;
+    @apply bg-[#121214] text-zinc-50;
   }
 
-  /* Universal Input Control Polishing - Microsoft Fluent style */
+  /* Universal Input Control Polishing - Sleek modern B2B/SaaS style */
   input[type="text"],
   input[type="email"],
   input[type="password"],
@@ -22,29 +43,29 @@
   input[type="date"],
   select,
   textarea {
-    @apply rounded border border-[#d1d1d1] bg-white px-3 py-1.5 text-xs text-zinc-800 outline-none transition duration-150 focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#292929] dark:text-zinc-200 dark:focus:border-[#2881e0];
+    @apply rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-800 outline-none transition duration-200 focus:border-[#0f6cbd] focus:ring-2 focus:ring-[#0f6cbd]/10 dark:border-zinc-800/80 dark:bg-[#161618] dark:text-zinc-200 dark:focus:border-[#2881e0] dark:focus:ring-2 dark:focus:ring-[#2881e0]/10;
   }
 
-  /* Table styling enhancements - Microsoft Fluent style */
+  /* Table styling enhancements - Flat sleek SaaS layout */
   table {
     @apply w-full border-collapse text-left text-xs;
   }
 
   th {
-    @apply bg-[#f9f9f9] py-2.5 px-4 text-[10px] font-bold text-zinc-500 uppercase tracking-wider dark:bg-[#2d2d2d] dark:text-zinc-400 border-b border-[#e0e0e0] dark:border-[#333333];
+    @apply bg-zinc-50/50 py-3 px-4 text-[10px] font-bold text-zinc-500 uppercase tracking-wider dark:bg-[#18181b]/90 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800/80;
   }
 
   td {
-    @apply py-3 px-4 text-zinc-600 dark:text-zinc-400 border-b border-[#f0f0f0] dark:border-[#2d2d2d];
+    @apply py-3.5 px-4 text-zinc-600 dark:text-zinc-400 border-b border-zinc-100/50 dark:border-zinc-800/40;
   }
 
   tr:hover td {
-    @apply bg-[#f3f3f3]/60 dark:bg-[#333333]/40 transition-colors duration-100;
+    @apply bg-zinc-100/60 dark:bg-[#202024]/40 text-zinc-900 dark:text-white transition-colors duration-150;
   }
 
-  /* Standard Card Style - Microsoft Fluent style (tighter corner radius, clean border) */
+  /* Standard Card Style - Premium glassmorphic card */
   .ops-card {
-    @apply rounded-md border border-[#e0e0e0] bg-white p-5 dark:border-[#333333] dark:bg-[#292929] transition-all duration-200;
+    @apply rounded-xl border border-zinc-200 bg-white/70 backdrop-blur-md p-5 dark:border-zinc-800/50 dark:bg-[#1c1c1f] dark:backdrop-blur-md shadow-sm transition-all duration-200 hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700/50;
   }
 
   /* Custom badging - Microsoft Fluent style (rounded-sm outline style) */
@@ -85,4 +106,31 @@
 }
 .recharts-tooltip-item {
   @apply !py-0.5;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
 }

@@ -39,7 +39,7 @@ const StatusBadge = ({ status }) => {
       case 'Scheduled':
         return {
           bg: 'bg-zinc-100 border-zinc-200 dark:bg-[#2d2d2d] dark:border-[#3d3d3d]',
-          text: 'text-zinc-650 dark:text-zinc-400',
+          text: 'text-zinc-600 dark:text-zinc-400',
           dot: 'bg-zinc-400'
         };
       // Completed Status
@@ -52,7 +52,7 @@ const StatusBadge = ({ status }) => {
       default:
         return {
           bg: 'bg-zinc-100 border-zinc-200 dark:bg-[#2d2d2d] dark:border-[#3d3d3d]',
-          text: 'text-zinc-650 dark:text-zinc-400',
+          text: 'text-zinc-600 dark:text-zinc-400',
           dot: 'bg-zinc-400'
         };
     }
