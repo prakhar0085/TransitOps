@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    @apply bg-[#f3f3f3] text-zinc-900 transition-colors duration-200 antialiased;
+  }
+  
+  body.dark {
+    @apply bg-[#202020] text-zinc-50;
+  }
+
+  /* Universal Input Control Polishing - Microsoft Fluent style */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    @apply rounded border border-[#d1d1d1] bg-white px-3 py-1.5 text-xs text-zinc-800 outline-none transition duration-150 focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#292929] dark:text-zinc-200 dark:focus:border-[#2881e0];
+  }
+
+  /* Table styling enhancements - Microsoft Fluent style */
+  table {
+    @apply w-full border-collapse text-left text-xs;
+  }
+
+  th {
+    @apply bg-[#f9f9f9] py-2.5 px-4 text-[10px] font-bold text-zinc-500 uppercase tracking-wider dark:bg-[#2d2d2d] dark:text-zinc-400 border-b border-[#e0e0e0] dark:border-[#333333];
+  }
+
+  td {
+    @apply py-3 px-4 text-zinc-600 dark:text-zinc-400 border-b border-[#f0f0f0] dark:border-[#2d2d2d];
+  }
+
+  tr:hover td {
+    @apply bg-[#f3f3f3]/60 dark:bg-[#333333]/40 transition-colors duration-100;
+  }
+
+  /* Standard Card Style - Microsoft Fluent style (tighter corner radius, clean border) */
+  .ops-card {
+    @apply rounded-md border border-[#e0e0e0] bg-white p-5 dark:border-[#333333] dark:bg-[#292929] transition-all duration-200;
+  }
+
+  /* Custom badging - Microsoft Fluent style (rounded-sm outline style) */
+  .badge {
+    @apply inline-flex items-center rounded-sm px-2 py-0.5 text-[9px] font-semibold tracking-wide uppercase border;
+  }
+}
+
+/* Scrollbar Polishing */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-200 rounded;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-zinc-300;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-zinc-700;
+}
+
+/* Chart Tooltip Custom Styling */
+.recharts-default-tooltip {
+  @apply !bg-white dark:!bg-[#18181b] !border-zinc-200 dark:!border-zinc-800 !rounded-lg !shadow-md !text-xs !p-2.5 !text-zinc-800 dark:!text-zinc-200;
+}
+.recharts-tooltip-item {
+  @apply !py-0.5;
+}
