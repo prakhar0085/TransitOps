@@ -250,17 +250,17 @@ const Vehicles = () => {
       )}
 
       {/* Filters & Search bar */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#27272a] dark:bg-[#18181b]">
-        <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-5">
+      <div className="ops-card">
+        <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 gap-3 md:grid-cols-5">
           {/* Search box */}
-          <div className="relative md:col-span-2">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <div className="flex items-center gap-2 rounded border border-[#d1d1d1] bg-white px-2.5 py-1.5 md:col-span-2 transition focus-within:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:focus-within:border-[#2881e0]">
+            <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
             <input
               type="text"
               placeholder="Search registration or model name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 py-1.5 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-zinc-200"
+              className="flex-1 bg-transparent text-xs text-zinc-800 placeholder-zinc-400 outline-none dark:text-zinc-200"
             />
           </div>
 
@@ -268,7 +268,7 @@ const Vehicles = () => {
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-zinc-300"
+            className="rounded border border-[#d1d1d1] bg-white px-3 py-1.5 text-xs text-zinc-700 outline-none transition focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-300"
           >
             <option value="">All Statuses</option>
             <option value="Available">Available</option>
@@ -281,7 +281,7 @@ const Vehicles = () => {
           <select
             value={type}
             onChange={(e) => setType(e.target.value)}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-zinc-300"
+            className="rounded border border-[#d1d1d1] bg-white px-3 py-1.5 text-xs text-zinc-700 outline-none transition focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-300"
           >
             <option value="">All Types</option>
             <option value="Truck">Truck</option>
@@ -294,29 +294,29 @@ const Vehicles = () => {
           {/* Search Trigger Button */}
           <button 
             type="submit"
-            className="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-[#27272a] dark:hover:bg-[#3f3f46] dark:text-zinc-300 py-1.5 px-4 text-xs font-bold transition duration-150 cursor-pointer"
+            className="rounded border border-[#d1d1d1] bg-white hover:bg-[#f3f3f3] text-zinc-700 dark:border-[#525252] dark:bg-[#2d2d2d] dark:hover:bg-[#333333] dark:text-zinc-300 py-1.5 px-4 text-xs font-semibold transition duration-150 cursor-pointer"
           >
             Apply Query
           </button>
         </form>
 
         {/* View Mode Toggle Row */}
-        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
-          <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">
+        <div className="mt-4 pt-4 border-t border-[#e0e0e0] dark:border-[#333333] flex justify-between items-center">
+          <div className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider">
             Display Layout Mode
           </div>
-          <div className="flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="flex rounded border border-[#d1d1d1] p-0.5 bg-[#f9f9f9] dark:border-[#525252] dark:bg-[#2d2d2d]">
             <button 
               type="button" 
               onClick={() => setViewMode('list')} 
-              className={`px-3 py-1 text-[10px] font-bold rounded-md transition ${viewMode === 'list' ? 'bg-white text-zinc-900 shadow dark:bg-zinc-800 dark:text-white' : 'text-zinc-400 hover:text-zinc-650'}`}
+              className={`px-3 py-1 text-[10px] font-semibold rounded-sm transition ${viewMode === 'list' ? 'bg-white text-zinc-900 shadow-sm dark:bg-[#292929] dark:text-white' : 'text-zinc-400 hover:text-zinc-600'}`}
             >
               List View
             </button>
             <button 
               type="button" 
               onClick={() => setViewMode('grid')} 
-              className={`px-3 py-1 text-[10px] font-bold rounded-md transition ${viewMode === 'grid' ? 'bg-white text-zinc-900 shadow dark:bg-zinc-800 dark:text-white' : 'text-zinc-400 hover:text-zinc-650'}`}
+              className={`px-3 py-1 text-[10px] font-semibold rounded-sm transition ${viewMode === 'grid' ? 'bg-white text-zinc-900 shadow-sm dark:bg-[#292929] dark:text-white' : 'text-zinc-400 hover:text-zinc-600'}`}
             >
               Grid View
             </button>
@@ -572,7 +572,7 @@ const Vehicles = () => {
                       onChange={handleInputChange}
                       placeholder="KA-03-ME-1234"
                       disabled={!!editingId}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* Vehicle Name */}
@@ -585,7 +585,7 @@ const Vehicles = () => {
                       value={formData.vehicleName}
                       onChange={handleInputChange}
                       placeholder="Eicher Pro 2049"
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                 </div>
@@ -599,7 +599,7 @@ const Vehicles = () => {
                       name="model"
                       value={formData.model}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* Type */}
@@ -609,7 +609,7 @@ const Vehicles = () => {
                       name="type"
                       value={formData.type}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     >
                       <option value="Truck">Truck</option>
                       <option value="Van">Van</option>
@@ -625,7 +625,7 @@ const Vehicles = () => {
                       name="region"
                       value={formData.region}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     >
                       <option value="Bengaluru">Bengaluru</option>
                       <option value="Mumbai">Mumbai</option>
@@ -652,7 +652,7 @@ const Vehicles = () => {
                       value={formData.maximumLoadCapacity}
                       onChange={handleInputChange}
                       placeholder="3500"
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* Odometer */}
@@ -664,7 +664,7 @@ const Vehicles = () => {
                       name="odometer"
                       value={formData.odometer}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                 </div>
@@ -684,7 +684,7 @@ const Vehicles = () => {
                       value={formData.acquisitionCost}
                       onChange={handleInputChange}
                       placeholder="1200000"
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* Purchase Date */}
@@ -696,7 +696,7 @@ const Vehicles = () => {
                       name="purchaseDate"
                       value={formData.purchaseDate}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* Status */}
@@ -706,7 +706,7 @@ const Vehicles = () => {
                       name="status"
                       value={formData.status}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     >
                       <option value="Available">Available</option>
                       <option value="On Trip">On Trip</option>

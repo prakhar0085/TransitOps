@@ -211,40 +211,40 @@ const Maintenance = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Vehicle *</label>
-                  <select required value={formData.vehicle} onChange={e => setFormData({ ...formData, vehicle: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white">
+                  <select required value={formData.vehicle} onChange={e => setFormData({ ...formData, vehicle: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100">
                     <option value="">Select Vehicle</option>
                     {allVehicles.filter(v => v.status !== 'Retired').map(v => <option key={v._id} value={v._id}>{v.registrationNumber} – {v.vehicleName}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Maintenance Type *</label>
-                  <select value={formData.maintenanceType} onChange={e => setFormData({ ...formData, maintenanceType: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white">
+                  <select value={formData.maintenanceType} onChange={e => setFormData({ ...formData, maintenanceType: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100">
                     <option>Oil Change</option><option>Routine</option><option>Repair</option><option>Inspection</option><option>Breakdown</option><option>Tyre Replacement</option><option>Other</option>
                   </select>
                 </div>
               </div>
               <div>
                 <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Description *</label>
-                <textarea required value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} rows={2} placeholder="Describe the work to be done..." className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white resize-none" />
+                <textarea required value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} rows={2} placeholder="Describe the work to be done..." className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100 resize-none" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Service Provider *</label>
-                  <input required type="text" value={formData.serviceProvider} onChange={e => setFormData({ ...formData, serviceProvider: e.target.value })} placeholder="Authorised Workshop Name" className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                  <input required type="text" value={formData.serviceProvider} onChange={e => setFormData({ ...formData, serviceProvider: e.target.value })} placeholder="Authorised Workshop Name" className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Start Date *</label>
-                  <input required type="date" value={formData.startDate} onChange={e => setFormData({ ...formData, startDate: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                  <input required type="date" value={formData.startDate} onChange={e => setFormData({ ...formData, startDate: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Estimated Cost (₹)</label>
-                  <input type="number" value={formData.cost} onChange={e => setFormData({ ...formData, cost: e.target.value })} placeholder="5000" className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                  <input type="number" value={formData.cost} onChange={e => setFormData({ ...formData, cost: e.target.value })} placeholder="5000" className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Odometer at Service (km)</label>
-                  <input type="number" value={formData.odometerAtService} onChange={e => setFormData({ ...formData, odometerAtService: e.target.value })} placeholder="Current km reading" className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                  <input type="number" value={formData.odometerAtService} onChange={e => setFormData({ ...formData, odometerAtService: e.target.value })} placeholder="Current km reading" className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-2">
@@ -266,11 +266,11 @@ const Maintenance = () => {
             <form onSubmit={handleCompleteSubmit} className="space-y-4 text-xs">
               <div>
                 <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Final Cost (₹) *</label>
-                <input required type="number" value={completeForm.cost} onChange={e => setCompleteForm({ ...completeForm, cost: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                <input required type="number" value={completeForm.cost} onChange={e => setCompleteForm({ ...completeForm, cost: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
               </div>
               <div>
                 <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Odometer at Completion (km)</label>
-                <input type="number" value={completeForm.odometerAtService} onChange={e => setCompleteForm({ ...completeForm, odometerAtService: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                <input type="number" value={completeForm.odometerAtService} onChange={e => setCompleteForm({ ...completeForm, odometerAtService: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
               </div>
               <div className="flex justify-end gap-3 pt-2">
                 <button type="button" onClick={() => setCompleteModal({ isOpen: false })} className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-50 dark:border-[#27272a] cursor-pointer">Cancel</button>

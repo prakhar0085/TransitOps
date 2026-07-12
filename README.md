@@ -1,66 +1,86 @@
-# TransitOps – Smart Transport Operations Platform
+# TransitOps — Smart Fleet & Transport Operations Platform
 
-TransitOps is a modern full-stack web application designed for logistics, transport operators, and fleet manager operations. It streamlines the lifecycle of vehicles, drivers, trip dispatches, maintenance operations, and fuel cost analytics. Built for high-velocity hackathons, it prioritizes robust real-time business logic, clean MVC structure, and a premium UX with dark mode support.
+> A full-stack enterprise SaaS dashboard built for real-time fleet management, trip dispatch, driver compliance, and operational cost analytics. Designed with Microsoft Fluent Design principles for a clean, professional B2B experience.
+
+---
+
+## 🚀 Features at a Glance
+
+| Module | Capabilities |
+| :--- | :--- |
+| **Dashboard** | Live KPI tiles, fleet status breakdown, revenue vs. cost bar chart, top-performing vehicles, and driver license compliance alerts |
+| **Vehicles** | Register, filter, update, and retire vehicles. Grid & list view. Status lifecycle tracking (`Available → On Trip → In Shop → Retired`) |
+| **Drivers** | Driver registry with license compliance tracking, safety scoring, region filters. Grid & list view with expiry badge indicators |
+| **Trips** | Create, dispatch, and complete freight trips. Visual lifecycle stepper. Auto fuel expense generation on completion |
+| **Maintenance** | Schedule and manage vehicle service logs. Status transitions (`Available → In Shop → Available`). Expense auto-logging |
+| **Fuel Expenses** | Paginated expense ledger with filtering by vehicle, date range, and expense type. CSV & PDF export |
+| **Reports & Analytics** | Revenue vs. cost bar chart, per-vehicle ROI breakdown, fleet utilization trends. PDF & CSV export |
+| **Settings** | User profile management, password change, theme persistence |
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **React.js & Vite** for rapid rendering and instant hot module replacement.
-- **Tailwind CSS (v3)** with custom HSL-tailored colors (sky/indigo, success-green, warning-amber, danger-red) and smooth micro-animations.
-- **Recharts** for interactive data visualizations (operational costs, fuel efficiency, ROI tracking).
-- **React Router DOM** for declarative, permission-guarded routes.
-- **Lucide React** for sharp, vector-perfect icons.
-- **React Hot Toast** for beautiful status updates and alerts.
-- **jsPDF** for direct client-side report compilation with embedded table formatting.
+- **React 18 + Vite** — fast HMR dev server, optimized production builds
+- **Tailwind CSS v3** — utility-first styling with Microsoft Fluent Design color tokens
+- **Microsoft Fluent Design System** — `Segoe UI` typography, sharp-corner cards (`rounded-md`), flat borders, `#0f6cbd` brand blue, `#f3f3f3` light canvas
+- **Recharts** — interactive bar, line, and pie charts for operational analytics
+- **React Router DOM v6** — declarative, permission-guarded client-side routing
+- **Lucide React** — crisp vector icons (20px standard)
+- **React Hot Toast** — non-blocking status feedback toasts
+- **Axios** — HTTP client with API base URL proxy
+- **jsPDF + html2canvas** — client-side report PDF generation
 
 ### Backend
-- **Node.js & Express.js** following MVC architecture.
-- **MongoDB & Mongoose (v8)** for data persistence, schema validations, and indexing.
-- **JSON Web Token (JWT) & cookie-parser** for secure, role-based session state.
-- **Nodemon** for smooth backend reloading in development.
+- **Node.js + Express.js** — REST API following MVC architecture
+- **MongoDB + Mongoose v8** — document persistence, schema validation, compound indexing
+- **JSON Web Token (JWT)** — stateless, role-scoped authentication via HTTP-only cookies
+- **cookie-parser** — secure cookie handling
+- **Nodemon** — live-reload in development
+- **bcryptjs** — password hashing
 
 ---
 
-## ⚙️ Role-Based Access Matrix
+## ⚙️ Role-Based Access Control (RBAC)
 
-| Role | Dashboard | Vehicles CRUD | Drivers CRUD | Trips CRUD / Dispatch | Maintenance Management | Expense Ledger | Reports |
+| Role | Dashboard | Vehicles | Drivers | Trips | Maintenance | Fuel Expenses | Reports |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Fleet Manager** | Yes | Yes | View Only | View Only | Yes | View Only | Yes |
-| **Dispatcher** | Yes | Yes | Yes | Yes | No | View Only | No |
-| **Safety Officer** | Yes | View Only | Yes | View Only | No | No | No |
-| **Financial Analyst** | Yes | View Only | View Only | View Only | No | Yes | Yes |
+| **Fleet Manager** | ✅ | ✅ Full CRUD | 👁 View | 👁 View | ✅ Full CRUD | 👁 View | ✅ |
+| **Dispatcher** | ✅ | ✅ Full CRUD | ✅ Full CRUD | ✅ Full CRUD + Dispatch | ❌ | 👁 View | ❌ |
+| **Safety Officer** | ✅ | 👁 View | ✅ Full CRUD | 👁 View | ❌ | ❌ | ❌ |
+| **Financial Analyst** | ✅ | 👁 View | 👁 View | 👁 View | ❌ | ✅ Full CRUD | ✅ |
 
 ---
 
 ## 🏃 Getting Started
 
-### 1. Prerequisites
-- [Node.js](https://nodejs.org) (v18+ recommended)
-- [MongoDB](https://www.mongodb.com) running locally or a MongoDB Atlas URI.
+### Prerequisites
+- [Node.js](https://nodejs.org) v18 or later
+- A MongoDB instance — local (`mongodb://127.0.0.1:27017`) or [MongoDB Atlas](https://www.mongodb.com/atlas)
 
-### 2. Installation
-
-Clone and install dependencies for both the backend and frontend:
+### 1. Clone the Repository
 
 ```bash
-# Clone the repository
 git clone https://github.com/your-username/TransitOps.git
 cd TransitOps
+```
 
-# Install backend dependencies
+### 2. Install Dependencies
+
+```bash
+# Backend
 cd backend
 npm install
 
-# Install frontend dependencies
+# Frontend
 cd ../frontend
 npm install
 ```
 
-### 3. Environment Variables
+### 3. Configure Environment Variables
 
-Create a `.env` file in the `backend` directory:
+Create a `.env` file inside the `backend/` directory:
 
 ```env
 PORT=5000
@@ -70,53 +90,126 @@ NODE_ENV=development
 CLIENT_URL=http://localhost:5173
 ```
 
-### 4. Database Seeding
+> **Using MongoDB Atlas?** Replace `MONGODB_URI` with your Atlas connection string, e.g.:
+> `MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.xxxx.mongodb.net/?appName=Cluster0`
 
-Populate the database with rich mock data (15+ vehicles, 12+ drivers, 20+ trips, expenses, maintenance logs) using the seeding script:
+### 4. Seed the Database
+
+Populate the database with rich mock data — 15+ vehicles, 12+ drivers, 25+ trips, maintenance logs, and fuel expense records:
 
 ```bash
 cd backend
 node seed/seed.js
 ```
 
-### 5. Running the Application
+### 5. Run the Application
 
-Start both the backend server and Vite frontend in development mode:
+Open two terminals and start both servers:
 
 ```bash
-# Start backend (from backend directory)
+# Terminal 1 — Backend API (port 5000)
+cd backend
 npm run dev
 
-# Start frontend (from frontend directory)
+# Terminal 2 — Frontend Vite Dev Server (port 5173)
+cd frontend
 npm run dev
 ```
 
-The frontend will run at [http://localhost:5173](http://localhost:5173) and the backend API at [http://localhost:5000](http://localhost:5000).
+Visit **[http://localhost:5173](http://localhost:5173)** to open the app.
 
 ---
 
-## 🧭 End-to-End Demo Workflow Guide
+## 🔑 Seeded Login Credentials
 
-To experience the automated business logic of TransitOps, execute the following steps:
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| Fleet Manager | `fleet@transitops.com` | `password123` |
+| Dispatcher | `dispatcher@transitops.com` | `password123` |
+| Safety Officer | `safety@transitops.com` | `password123` |
+| Financial Analyst | `finance@transitops.com` | `password123` |
 
-1. **Login as Dispatcher:** Log in using `dispatcher@transitops.com` and password `password123`.
-2. **Register Vehicle & Driver:**
-   - Under **Vehicles**, click **Register Vehicle**. Add a vehicle with ID `Van-05`, capacity `1000 kg`, and starting odometer `10000 km`.
-   - Under **Drivers**, click **Register Driver**. Register `Alex` with a valid HMV license.
-3. **Dispatch a Cargo Trip:**
-   - Go to **Trips** -> **New Trip**. Create a route from `Bengaluru` to `Chennai` (Cargo Weight: `450 kg`). Select `Van-05` and `Alex`.
-   - Click the **Play** button to dispatch. Notice the vehicle and driver statuses change to `On Trip`.
-4. **Complete Trip:**
-   - Click the green **Checkmark** on the dispatched trip.
-   - Enter `10350 km` for final odometer, `35 Liters` for fuel, and `3500` for fuel cost.
-   - Click **Mark Completed**. The vehicle and driver are released back to `Available`. A fuel expense is automatically generated.
-5. **Schedule Maintenance:**
-   - Logout, and login as **Fleet Manager** (`fleet@transitops.com` / `password123`).
-   - Go to **Maintenance** -> **Schedule Maintenance**. Choose `Van-05` for an `Oil Change`.
-   - Click **Start** to begin servicing (vehicle status transitions to `In Shop`).
-   - *Validation check:* Attempting to create a new trip as Dispatcher will show that `Van-05` is no longer selectable in the available vehicles dropdown.
-6. **Release Vehicle:**
-   - On the **Maintenance** page, click the checkmark to complete the service. Enter final servicing cost (`₹4,200`).
-   - The vehicle transitions back to `Available` and a maintenance expense is logged.
-7. **Reports:**
-   - Go to the **Reports** page to view live cost aggregations, vehicle-specific ROI metrics, and export data in PDF or CSV formats.
+---
+
+## 🧭 End-to-End Demo Workflow
+
+Follow this sequence to showcase the full business logic of TransitOps:
+
+### Step 1 — Dispatch a Trip (Dispatcher role)
+1. Login as `dispatcher@transitops.com` / `password123`
+2. Go to **Vehicles** → **Register Vehicle**: e.g., `VAN-05`, capacity `1000 kg`, odometer `10000 km`
+3. Go to **Drivers** → **Add Driver**: name `Alex`, HMV license, valid expiry date
+4. Go to **Trips** → **New Trip**: route `Bengaluru → Chennai`, cargo `450 kg`, select `VAN-05` and `Alex`
+5. Click the **▶ Dispatch** button — vehicle and driver statuses instantly change to `On Trip`
+
+### Step 2 — Complete the Trip
+1. On the Trips page, click the green **✓ Complete** button next to the dispatched trip
+2. Enter: Final odometer `10350 km`, Fuel consumed `35 L`, Fuel cost `₹3500`
+3. Click **Mark Completed** — vehicle/driver return to `Available`; a fuel expense record is auto-created
+
+### Step 3 — Schedule Maintenance (Fleet Manager role)
+1. Logout → Login as `fleet@transitops.com` / `password123`
+2. Go to **Maintenance** → **Schedule Maintenance**: select `VAN-05`, type `Oil Change`
+3. Click **▶ Start** — vehicle transitions to `In Shop`
+4. *(Validation check:* As Dispatcher, `VAN-05` will no longer appear in the available vehicle dropdown)
+
+### Step 4 — Complete Maintenance
+1. On the Maintenance page, click the **✓ Complete** button for `VAN-05`
+2. Enter servicing cost `₹4200` — vehicle returns to `Available`, maintenance expense is logged
+
+### Step 5 — View Reports
+1. Navigate to **Reports & Analytics**
+2. View live revenue vs. cost charts, per-vehicle ROI, and fleet utilization
+3. Export data as **PDF** or **CSV**
+
+---
+
+## 🗂️ Project Structure
+
+```
+TransitOps/
+├── backend/
+│   ├── config/          # MongoDB connection
+│   ├── controllers/     # Route handlers (vehicles, drivers, trips, etc.)
+│   ├── middleware/       # Auth guard, role-check, error handler
+│   ├── models/          # Mongoose schemas (User, Vehicle, Driver, Trip, Maintenance, FuelExpense)
+│   ├── routes/          # Express route definitions
+│   ├── seed/            # Database seeding script
+│   ├── services/        # Business logic layer
+│   ├── utils/           # JWT helpers, response formatters
+│   └── server.js        # Express app entry point
+│
+└── frontend/
+    └── src/
+        ├── components/  # TopNav, Sidebar, StatusBadge, ConfirmDialog, Skeletons
+        ├── context/     # AuthContext (user session, JWT decode)
+        ├── hooks/       # useDarkMode
+        ├── layouts/     # DashboardLayout (Sidebar + TopNav + Outlet)
+        ├── pages/       # Dashboard, Vehicles, Drivers, Trips, Maintenance, FuelExpenses, Reports, Settings, Login
+        └── main.jsx     # React root, Axios base URL config
+```
+
+---
+
+## 🎨 Design System
+
+TransitOps uses a **Microsoft Fluent Design**-inspired theme:
+
+| Token | Light Mode | Dark Mode |
+| :--- | :--- | :--- |
+| Canvas background | `#f3f3f3` | `#202020` |
+| Card / Panel | `#ffffff` | `#292929` |
+| Border | `#e0e0e0` | `#333333` |
+| Brand accent (Blue) | `#0f6cbd` | `#2881e0` |
+| Success (Green) | `#107c41` | `#107c41` |
+| Warning (Orange) | `#d83b01` | `#d83b01` |
+| Danger (Red) | `#a80000` | `#a80000` |
+| Typography | `Segoe UI`, system-ui | same |
+
+Dark mode is toggled via the sun/moon icon in the top navigation and persisted in `localStorage`.
+
+---
+
+## 📄 License
+
+This project was built for a hackathon. Open-source under the [MIT License](LICENSE).

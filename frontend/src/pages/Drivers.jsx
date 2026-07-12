@@ -253,14 +253,14 @@ const Drivers = () => {
       <div className="ops-card">
         <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 gap-3 md:grid-cols-5">
           {/* Search box */}
-          <div className="relative md:col-span-2">
-            <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+          <div className="flex items-center gap-2 rounded border border-[#d1d1d1] bg-white px-2.5 py-1.5 md:col-span-2 transition focus-within:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:focus-within:border-[#2881e0]">
+            <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
             <input
               type="text"
               placeholder="Search driver name or license..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded border border-[#d1d1d1] py-1.5 pl-8 pr-3 text-xs text-zinc-800 placeholder-zinc-400 outline-none transition focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-200 dark:focus:border-[#2881e0]"
+              className="flex-1 bg-transparent text-xs text-zinc-800 placeholder-zinc-400 outline-none dark:text-zinc-200"
             />
           </div>
 
@@ -586,7 +586,7 @@ const Drivers = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="Rajesh Kumar"
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* Contact Number */}
@@ -599,7 +599,7 @@ const Drivers = () => {
                       value={formData.contactNumber}
                       onChange={handleInputChange}
                       placeholder="+91 98765 43210"
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                 </div>
@@ -610,7 +610,7 @@ const Drivers = () => {
                     name="region"
                     value={formData.region}
                     onChange={handleInputChange}
-                    className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                    className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                   >
                     <option value="Bengaluru">Bengaluru</option>
                     <option value="Mumbai">Mumbai</option>
@@ -637,7 +637,7 @@ const Drivers = () => {
                       onChange={handleInputChange}
                       placeholder="DL1420200004561"
                       disabled={!!editingId}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* License Category */}
@@ -647,7 +647,7 @@ const Drivers = () => {
                       name="licenseCategory"
                       value={formData.licenseCategory}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     >
                       <option value="HMV">HMV (Heavy)</option>
                       <option value="LMV">LMV (Light)</option>
@@ -664,7 +664,7 @@ const Drivers = () => {
                       name="licenseExpiryDate"
                       value={formData.licenseExpiryDate}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                 </div>
@@ -684,7 +684,7 @@ const Drivers = () => {
                       name="safetyScore"
                       value={formData.safetyScore}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     />
                   </div>
                   {/* Status */}
@@ -694,7 +694,7 @@ const Drivers = () => {
                       name="status"
                       value={formData.status}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-slate-850 dark:text-white"
+                      className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100"
                     >
                       <option value="Available">Available</option>
                       <option value="On Trip">On Trip</option>

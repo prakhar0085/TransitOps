@@ -330,7 +330,7 @@ const FuelExpenses = () => {
             <form onSubmit={handleAddExpense} className="space-y-4 text-xs">
               <div>
                 <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Vehicle *</label>
-                <select required value={expFormData.vehicle} onChange={e => setExpFormData({ ...expFormData, vehicle: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white">
+                <select required value={expFormData.vehicle} onChange={e => setExpFormData({ ...expFormData, vehicle: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100">
                   <option value="">Select Vehicle</option>
                   {vehicles.map(v => <option key={v._id} value={v._id}>{v.registrationNumber} – {v.vehicleName}</option>)}
                 </select>
@@ -338,22 +338,22 @@ const FuelExpenses = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Category *</label>
-                  <select value={expFormData.category} onChange={e => setExpFormData({ ...expFormData, category: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white">
+                  <select value={expFormData.category} onChange={e => setExpFormData({ ...expFormData, category: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100">
                     {['Fuel', 'Maintenance', 'Toll', 'Insurance', 'Repair', 'Other'].map(c => <option key={c}>{c}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Amount (₹) *</label>
-                  <input required type="number" value={expFormData.amount} onChange={e => setExpFormData({ ...expFormData, amount: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                  <input required type="number" value={expFormData.amount} onChange={e => setExpFormData({ ...expFormData, amount: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
                 </div>
               </div>
               <div>
                 <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Description *</label>
-                <input required type="text" value={expFormData.description} onChange={e => setExpFormData({ ...expFormData, description: e.target.value })} placeholder="Brief description..." className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                <input required type="text" value={expFormData.description} onChange={e => setExpFormData({ ...expFormData, description: e.target.value })} placeholder="Brief description..." className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
               </div>
               <div>
                 <label className="block font-semibold text-slate-600 dark:text-zinc-400 uppercase mb-1">Date *</label>
-                <input required type="date" value={expFormData.date} onChange={e => setExpFormData({ ...expFormData, date: e.target.value })} className="w-full rounded-lg border border-slate-200 py-2 px-3 outline-none focus:border-indigo-500 dark:border-[#27272a] dark:bg-[#27272a] dark:text-white" />
+                <input required type="date" value={expFormData.date} onChange={e => setExpFormData({ ...expFormData, date: e.target.value })} className="w-full rounded border border-[#d1d1d1] py-2 px-3 outline-none focus:border-[#0f6cbd] dark:border-[#525252] dark:bg-[#2d2d2d] dark:text-zinc-100" />
               </div>
               <div className="flex justify-end gap-3 pt-2">
                 <button type="button" onClick={() => setExpFormOpen(false)} className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-50 dark:border-[#27272a] cursor-pointer">Cancel</button>
